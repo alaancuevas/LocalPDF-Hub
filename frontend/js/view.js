@@ -340,7 +340,7 @@ export function renderTool(root, id, tool, announce, options = {}) {
     const file = resultFile();
     // Unlock only makes sense for a protected result, and Protect for one that is not.
     const skip = new Set([id, state.result.locked ? "protect" : "unlock"]);
-    // Nor the other tool on the same endpoint: Merge PDF and Merge everything would only redo the job.
+    // Nor the other tool on the same endpoint: Merge PDF and Convert all would only redo the job.
     return Object.keys(TOOLS).filter(
       (other) => !skip.has(other) && TOOLS[other].endpoint !== tool.endpoint && accepts(TOOLS[other], file),
     );

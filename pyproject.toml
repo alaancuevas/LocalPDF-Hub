@@ -65,7 +65,7 @@ strict = true
 # macOS and Linux.
 [[tool.mypy.overrides]]
 module = [
-    "pystray", "pi_heif", "pypdfium2", "docx.*", "fontTools.*", "pythoncom", "pywintypes", "win32com.*",
+    "pystray", "pi_heif", "pypdfium2", "fontTools.*", "pythoncom", "pywintypes", "win32com.*",
 ]
 ignore_missing_imports = true
 

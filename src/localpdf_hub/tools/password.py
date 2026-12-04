@@ -37,7 +37,7 @@ def protect(path: Path, password: str, out_dir: Path) -> Path:
     writer = clone(reader)
     # pypdf defaults to RC4, which is broken; AES-256 is revision 6 of the spec.
     if permissions is not None and (permissions & _RESTRICTABLE) != _RESTRICTABLE:
-        # The restrictions stay binding for everybody, as before: nobody gets an owner password.
+        # The restrictions stay binding for everybody: nobody gets an owner password.
         writer.encrypt(
             user_password=password,
             owner_password=secrets.token_urlsafe(32),

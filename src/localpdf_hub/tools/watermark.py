@@ -106,7 +106,7 @@ def parse_layout(position: str, rotation: str, size: str, color: str, page_spec:
             points = float(size)
         except ValueError as error:
             raise AppError(errors.INVALID_INPUT, "The size is not a number.") from error
-        # NaN fails every comparison, so the range check refuses it along with inf and -0.
+        # float() accepts "nan" and "inf"; isfinite refuses them before the range check.
         if not (math.isfinite(points) and _MIN_SIZE <= points <= _MAX_SIZE):
             message = f"The size must be {_MIN_SIZE:g}-{_MAX_SIZE:g} pt."
             raise AppError(errors.INVALID_INPUT, message)

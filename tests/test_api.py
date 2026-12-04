@@ -182,7 +182,7 @@ def test_garbage_is_reported_as_an_invalid_pdf(client):
 
 
 def scan(pages: int = 1) -> bytes:
-    """Letter pages of the approved 300 dpi scan (tests/fixtures/legibility_8pt.jpg)."""
+    """Letter pages of the 300 dpi scan (tests/fixtures/legibility_8pt.jpg)."""
     from tests.test_compress import scan_pdf
 
     return scan_pdf(pages)
@@ -861,7 +861,7 @@ def test_unsupported_stream_past_pypdf_limit_is_still_copied_whole(client):
 
 
 def _descend(level: int):
-    # A pypdf call at every level: the stack runs out in pypdf or here, the recursion is ours.
+    # A pypdf call at every level: wherever the stack runs out, the recursion is ours.
     FloatObject("1.5")
     return _descend(level + 1)
 

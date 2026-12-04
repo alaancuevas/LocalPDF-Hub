@@ -33,8 +33,8 @@ from localpdf_hub.tools import compress
 FIXTURES = Path(__file__).parent / "fixtures"
 RECOMMENDED = compress.parse_level("recommended")
 EXTREME = compress.parse_level("extreme")
-# Approved 8 pt sheet (D6): mean grey difference of the paragraph against the input, 0-255.
-# Measured 6.06 (recommended) and 11.40 (extreme); 120 dpi already gives 7.99.
+# 8 pt legibility sheet (fixtures/legibility_8pt.jpg): mean grey difference of the paragraph
+# against the input, 0-255. Measured 6.06 (recommended) and 11.40 (extreme); 120 dpi gives 7.99.
 PARAGRAPH = (300, 330, 2250, 700)
 
 
@@ -184,7 +184,7 @@ def diff(a: Image.Image, b: Image.Image, box=None, gray=False) -> float:
 
 
 def scan_pdf(pages: int = 3) -> bytes:
-    """Letter pages of the approved scan (300 dpi, JPEG q85), one image each: the shape of F1."""
+    """Letter pages of the 8 pt scan (300 dpi, JPEG q85), one image per page."""
     data = (FIXTURES / "legibility_8pt.jpg").read_bytes()
     writer = PdfWriter()
     for _ in range(pages):
@@ -419,7 +419,8 @@ def test_generations_do_not_eat_quality(tmp_path):
     first = run(tmp_path, one_page(jpeg()), name="a")
     second = run(tmp_path, first, name="b")
     assert streams(second) == streams(first)
-    # The approved scan at 150 dpi: q60 and q75 gain less than 10 % at q60, q90 gains 43 %.
+    # The 8 pt scan at 150 dpi, recompressed at q60: q60 and q75 sources shrink under 10 % and
+    # stay; a q90 source shrinks over 40 % and is replaced.
     with Image.open(FIXTURES / "legibility_8pt.jpg") as scan:
         half = scan.resize((1275, 1650), Image.Resampling.LANCZOS)
     for quality, replaced in ((60, False), (75, False), (90, True)):
@@ -483,7 +484,7 @@ def test_user_unit_counts(tmp_path):
 
 
 def _tree(kind: str) -> bytes:
-    """A page tree whose /Resources sit on /Pages nodes (re-audit v7, S1)."""
+    """A page tree whose /Resources sit on /Pages nodes."""
     writer = PdfWriter()
     letter = ArrayObject([NumberObject(0), NumberObject(0), NumberObject(612), NumberObject(792)])
     drawing = contents(writer, b"q 612 0 0 792 0 0 cm /Im Do Q")
@@ -686,7 +687,7 @@ def test_broken_and_bomb_jpegs_stay(tmp_path):
 
 def test_root_xobject_nobody_inherits_never_grows_the_file(tmp_path):
     # The /Pages root lists the image but no page inherits it: the old image stays for it, so the
-    # output rule hands back the input (CONOCIMIENTO.md, T4).
+    # output rule hands back the input.
     writer = PdfWriter(clone_from=PdfReader(io.BytesIO(one_page(jpeg()))))
     image_ref = writer.pages[0]["/Resources"]["/XObject"].raw_get("/Im")
     root = writer._root_object["/Pages"].get_object()

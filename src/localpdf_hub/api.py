@@ -139,7 +139,7 @@ async def rotate(file: Upload, rotations: Annotated[str, Form()]) -> FileRespons
 @router.post("/compress")
 async def compress(file: Upload, level: Annotated[str, Form()] = "") -> FileResponse:
     parsed = compress_tool.parse_level(level)
-    # Recompressing images peaks at 1.8 GB (settings.COMPRESS_*); lossless stays light as before.
+    # Recompressing images is heavy (see settings.COMPRESS_*); lossless only rewrites.
     weight = _LIGHT if parsed is None else _HEAVY
     return await _run([file], compress_tool.compress, parsed, weight=weight)
 

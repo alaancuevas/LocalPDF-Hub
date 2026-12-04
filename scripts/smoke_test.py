@@ -162,8 +162,8 @@ def _check_protected(status: int, body: bytes) -> list[str]:
 
 
 def _check_watermarked(status: int, body: bytes) -> list[str]:
-    # fontTools is imported lazily by the frozen build; a missing module or
-    # table shows up here as a 500, not in the tests that run from source.
+    # fontTools loads its table modules by name, which PyInstaller cannot see; a
+    # missing one shows up here as a 500, not in the tests that run from source.
     if status != 200 or not body.startswith(b"%PDF"):
         return [f"watermark: expected a PDF, got {status}"]
     resources = PdfReader(io.BytesIO(body)).pages[0]["/Resources"]

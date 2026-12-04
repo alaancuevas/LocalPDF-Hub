@@ -1,6 +1,7 @@
 // The dialog that opens PDFs with a password. pdf.js checks each password
 // here, then /unlock (docs/api.md) returns a copy without it, which replaces
-// the file. The tools themselves never see a password.
+// the file. The other tools get the unlocked copy; only "Protect again"
+// sends the password, to /protect.
 
 import { ApiError, runTool } from "./api.js";
 import { t } from "./i18n.js";

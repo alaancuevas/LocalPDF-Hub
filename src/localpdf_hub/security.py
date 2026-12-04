@@ -131,7 +131,7 @@ class RequestGuard:
             return
 
         # Not drained: reading past the limit is what this answer avoids. The
-        # UI never sends such a request, it refuses the files beforehand.
+        # UI never sends such a request; it refuses the files beforehand.
         if too_large:
             await PlainTextResponse("Payload Too Large", status_code=413)(scope, receive, send)
             return

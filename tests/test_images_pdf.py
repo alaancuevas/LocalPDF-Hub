@@ -238,7 +238,7 @@ def test_exif_orientation_and_rotation_go_in_the_matrix(client, orientation, tur
     assert scan(xobject(reader(response).pages[0]).get_data()) == scan(data)
     picture = rendered(response)
     assert picture.size == expected.size
-    # A wrong map differs by 40 or more (measured for the plan).
+    # A wrong map differs by 40 or more.
     assert mean_difference(picture, expected) <= 8
 
 
