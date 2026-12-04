@@ -139,7 +139,7 @@ def create_app() -> FastAPI:
             return _unsupported(request, error)
         return _error(errors.INVALID_PDF, "The PDF could not be read.", 400)
 
-    # The rest of pypdf's errors (LimitReachedError, ParseError…) are limits of pypdf.
+    # The rest of pypdf's errors (LimitReachedError, ParseError and so on) are limits of pypdf.
     # DependencyError and DeprecationError do not derive from PyPdfError: they stay 500.
     @app.exception_handler(PyPdfError)
     async def unsupported_pdf(request: Request, error: PyPdfError) -> JSONResponse:

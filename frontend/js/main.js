@@ -66,7 +66,7 @@ function renderChrome() {
 }
 
 let view;
-// A result passed on with "Continue with…", picked up by the next tool once.
+// A result passed on with "Continue with...", picked up by the next tool once.
 let handover = null;
 
 function show({ initial = false } = {}) {
